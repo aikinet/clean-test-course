@@ -26,10 +26,14 @@ def test_MiddleOfTheRoadItems():
   assert cost == 5
 
 def test_LittleItems():
-  #Arrange
-  # TODO: Arrange the items to run the test
+  #arrange
+  order = MockSet()
+  order.add(MockModel(quantity=3))
+  order.add(MockModel(quantity=6))
+  delivery_distance = 2
+
   #Act
-  # TODO: Call the function that will be tested
-  #Assert
-  # TODO: replace the pass with an assert to test the value returned.
-  pass
+  cost = Delivery.calculate(order, delivery_distance)
+
+  #assert
+  assert cost == 2.50
